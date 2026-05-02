@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEND</title>
+
+  <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Arial, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:linear-gradient(180deg,#edf6fb 0%, #e8f2f8 100%);
+      color:#1f2f3f;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:100%;
+      max-width:430px;
+      margin:auto;
+      background:#ffffff;
+      min-height:100vh;
+      padding-bottom:120px;
+      box-shadow:0 0 0 1px rgba(0,0,0,0.03);
+      overflow:hidden;
+    }
+
+    .top{
+      background:linear-gradient(135deg,#1ea9df,#69d0ec);
+      padding:22px 18px 26px;
+      color:white;
+      border-radius:0 0 32px 32px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      box-shadow:0 8px 22px rgba(18,109,203,0.16);
+      animation:slideDown .7s ease;
+    }
+
+    .profile{
+      width:64px;
+      height:64px;
+      min-width:64px;
+      border-radius:50%;
+      border:3px solid rgba(255,255,255,0.95);
+      box-shadow:0 8px 20px rgba(0,0,0,0.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#ffffff;
+      overflow:hidden;
+      flex-shrink:0;
+      transition:transform .25s ease;
+    }
+
+    .profile:hover{
+      transform:scale(1.05);
+    }
+
+    .profile-letter{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      font-weight:700;
+      color:white;
+      background:linear-gradient(135deg,#ff7e5f,#feb47b);
+    }
+
+    .username{
+      min-width:0;
+      flex:1;
+    }
+
+    .username p{
+      font-size:14px;
+      margin-bottom:4px;
+      opacity:0.95;
+    }
+
+    .username h2{
+      font-size:30px;
+      font-weight:700;
+      line-height:1.05;
+      word-break:break-word;
+    }
+
+    .section{
+      padding:0 0 6px;
+      animation:fadeUp .7s ease;
+    }
+
+    .heading{
+      background:linear-gradient(90deg,#0a9ad1,#1a7fd8);
+      color:white;
+      padding:14px 18px;
+      text-align:center;
+      font-weight:700;
+      font-size:16px;
+      margin:22px 12px 16px;
+      border-radius:10px;
+      clip-path:polygon(0 0,89% 0,100% 100%,0 100%);
+      letter-spacing:0.2px;
+      box-shadow:0 8px 18px rgba(13,126,202,0.18);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .heading::before,
+    .heading::after{
+      content:"";
+      position:absolute;
+      top:0;
+      width:7px;
+      height:100%;
+      background:#d7f5ff;
+      transform:skewX(-28deg);
+      right:18px;
+    }
+
+    .heading::after{
+      right:32px;
+      background:#b9ebff;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:20px 10px;
+      padding:6px 12px 6px;
+    }
+
+    .item{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      text-align:center;
+      min-height:132px;
+      transition:transform .22s ease;
+      animation:zoomIn .45s ease;
+    }
+
+    .item:hover{
+      transform:translateY(-4px);
+    }
+
+    .item:active{
+      transform:scale(0.96);
+    }
+
+    .circle{
+      width:84px;
+      height:84px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:auto;
+      box-shadow:0 10px 22px rgba(0,0,0,0.16);
+      border:3px solid #11c6ff;
+      background:#fff;
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+
+    .item:hover .circle{
+      transform:scale(1.04);
+      box-shadow:0 14px 24px rgba(0,0,0,0.2);
+    }
+
+    .circle img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .item p{
+      font-size:12.5px;
+      margin-top:8px;
+      line-height:1.35;
+      font-weight:600;
+      color:#2b3e52;
+      min-height:36px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      text-align:center;
+      padding:0 2px;
+      word-break:break-word;
+    }
+
+    .bottom{
+      position:fixed;
+      bottom:10px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(255,255,255,0.96);
+      backdrop-filter:blur(10px);
+      padding:10px;
+      border-radius:26px;
+      width:min(92%, 430px);
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      box-shadow:0 14px 30px rgba(0,0,0,0.18);
+      z-index:1000;
+    }
+
+    .btn{
+      flex:1;
+      padding:13px 8px;
+      border-radius:18px;
+      background:#e9edf2;
+      color:#24384c;
+      font-weight:700;
+      text-align:center;
+      font-size:14px;
+      transition:all .25s ease;
+      white-space:nowrap;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .active{
+      background:#f1b21d;
+      color:white;
+      box-shadow:0 8px 18px rgba(241,178,29,0.35);
+    }
+
+    @keyframes slideDown{
+      from{opacity:0;transform:translateY(-30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @keyframes zoomIn{
+      from{opacity:0;transform:scale(0.94)}
+      to{opacity:1;transform:scale(1)}
+    }
+
+    @media (max-width:390px){
+      .container{
+        max-width:100%;
+      }
+
+      .top{
+        padding:20px 14px 24px;
+        gap:12px;
+      }
+
+      .profile{
+        width:58px;
+        height:58px;
+        min-width:58px;
+      }
+
+      .profile-letter{
+        font-size:24px;
+      }
+
+      .username h2{
+        font-size:26px;
+      }
+
+      .heading{
+        font-size:15px;
+        margin:20px 10px 14px;
+        padding:13px 14px;
+      }
+
+      .grid{
+        gap:18px 8px;
+        padding:6px 10px 6px;
+      }
+
+      .circle{
+        width:78px;
+        height:78px;
+      }
+
+      .item{
+        min-height:120px;
+      }
+
+      .item p{
+        font-size:11.5px;
+        min-height:34px;
+      }
+
+      .bottom{
+        width:min(94%, 420px);
+        padding:9px;
+      }
+
+      .btn{
+        font-size:13px;
+        padding:12px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top">
+      <a href="profile.html" class="profile">
+        <div class="profile-letter" id="profileLetter">U</div>
+      </a>
+
+      <div class="username">
+        <p>Hello</p>
+        <h2 id="name">User</h2>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">Kids World</div>
+      <div class="grid">
+        <a href="https://youtu.be/1jjmOF1hQqI?si=NTszyc8YXfd5cHmC" target="_blank" class="item"><div class="circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsfSD1XjmE_QKwMRHqhZOhoybV93ySOaSzFw&s" alt=""></div><p>Drawing Course</p></a>
+        <a href="https://youtu.be/BhH5WkAsqHg?si=HzmgDEKxV8b9PwqD" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/302" alt=""></div><p>Dance</p></a>
+        <a href="https://youtu.be/b9RkWVwwbJ0?si=urxWEyvL7VEtmEll" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/303" alt=""></div><p>Spell Bee</p></a>
+        <a href="https://youtu.be/hNuAv-42jzY?si=k0NJYn-uNQTDjWkN" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/304" alt=""></div><p>Storytelling</p></a>
+        <a href="https://youtu.be/346S2bg8Gjw?si=NbWb7rQX4MJcW8x2" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/305" alt=""></div><p>Chess</p></a>
+        <a href="https://youtu.be/_MuIi1sTxk0?si=k9nDYfBSjNqmTeSU" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/306" alt=""></div><p>Abacus</p></a>
+        <a href="https://youtu.be/B8p1jQM0KjY?si=TaVpNacuH_-31WLJ" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/307" alt=""></div><p>Art and Craft</p></a>
+        <a href="https://youtu.be/7UZkQd6ltWc?si=AwGDQPNaSAVac9mC" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/308" alt=""></div><p>Hand Writing</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">Technology</div>
+      <div class="grid">
+        <a href="https://youtu.be/m67-bOpOoPU?si=-dbEtkWLB-vaDx_t" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/401" alt=""></div><p>Python</p></a>
+        <a href="https://youtu.be/ukzFI9rgwfU?si=af4IxVZYHSlsMt7v" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/402" alt=""></div><p>Machine Learning</p></a>
+        <a href="https://youtu.be/6mBO2vqLv38?si=j88gopvGi13MMMsC" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/403" alt=""></div><p>IOT</p></a>
+        <a href="https://youtu.be/xTtL8E4LzTQ?si=giM--p8LXox3DhtE" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/404" alt=""></div><p>JAVA</p></a>
+        <a href="https://youtu.be/pF--YKCCUMw?si=dPWAMHB3dy7xfPG4" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/405" alt=""></div><p>Animation</p></a>
+        <a href="https://youtu.be/_U21fT8VLp0?si=ytgvVt9SE8aSBoPU" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/406" alt=""></div><p>Robotics</p></a>
+        <a href="https://youtu.be/D1eL1EnxXXQ?si=Rqp_Kldrn1UYcP_5" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/407" alt=""></div><p>AI</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">TNPSC</div>
+      <div class="grid">
+        <a href="https://youtu.be/nnmjZjnShAk?si=Are-YMjXaxFqNOfW" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/501" alt=""></div><p>TN Administration</p></a>
+        <a href="https://youtu.be/MnfkpwRTnP4?si=LQeb2ontotbpnw8-" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/502" alt=""></div><p>Geography</p></a>
+        <a href="https://youtu.be/1KApSgqVG_A?si=xcSLrckpysdJFR-Q" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/503" alt=""></div><p>Indian Economy</p></a>
+        <a href="https://youtu.be/LncRFqx25i0?si=1xxsM6b9ses2yXvF" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/504" alt=""></div><p>Indian political</p></a>
+        <a href="https://youtu.be/x4JikSveB7k?si=Ee0rfMC2M5NltS3m" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/505" alt=""></div><p>History Of Tamilnadu</p></a>
+        <a href="https://youtu.be/6OqU7Qaf6DA?si=qw81ngroHPScPENk" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/506" alt=""></div><p>History and INM</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">Banking</div>
+      <div class="grid">
+        <a href="https://youtu.be/bGpdg58H_ts?si=-W0dAVryX5nJ1Mko" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/601" alt=""></div><p>GK And CA</p></a>
+        <a href="https://www.youtube.com/live/pAZs63qGEtA?si=KarkQSrcB-2v67wj" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/602" alt=""></div><p>Computer Awarness</p></a>
+        <a href="https://youtu.be/L-EFQ5q6RvM?si=9hm1qxmPgff0s92q" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/603" alt=""></div><p>Aptitude</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">Innovative Courses</div>
+      <div class="grid">
+        <a href="https://youtu.be/d6hG7ha3bD4?si=5Y3lCXbeY5_kCLad" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/701" alt=""></div><p>Origami</p></a>
+        <a href="https://youtu.be/6XBq8_iNlxY?si=UhDhWDZV4_njtWk1" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/702" alt=""></div><p>Learn Art</p></a>
+        <a href="https://youtu.be/LZZml3FrEaY?si=t4V8zugD3K3sdMFy" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/703" alt=""></div><p>Paper Craft</p></a>
+        <a href="https://youtu.be/_LwIA2-Ha_w?si=SDCRQqr9QQAUaRDR" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/704" alt=""></div><p>Resin Art</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">College Courses</div>
+      <div class="grid">
+        <a href="https://youtu.be/GWQxAgIMQ-c?si=6CiZZyRhtnpnrwRq" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/801" alt=""></div><p>Devops</p></a>
+        <a href="https://youtu.be/GWQxAgIMQ-c?si=6CiZZyRhtnpnrwRq" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/802" alt=""></div><p>UI UX</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">Entrepreneur</div>
+      <div class="grid">
+        <a href="https://youtube.com/shorts/Km7zY42Op9k?si=IAHRg2RLWzrIu5Ej" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/901" alt=""></div><p>Face Pack Making</p></a>
+        <a href="https://youtu.be/hB-GF_CuVro?si=4GBrnxOtXC-ElIyc" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/902" alt=""></div><p>Oil Making</p></a>
+        <a href="https://youtu.be/RYlyFOFR9cY?si=OJCOlNAi25qAQIRg" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/903" alt=""></div><p>Soap Making</p></a>
+        <a href="https://youtu.be/irts21wG7BE?si=j2lnQ17NU4mdFRXl" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/904" alt=""></div><p>Mehandi</p></a>
+        <a href="https://youtu.be/E98THuvYQMw?si=eFJt9umwapiAgC1l" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/905" alt=""></div><p>Snacks</p></a>
+        <a href="https://youtu.be/tsKWCVapKkc?si=F-XuWAwVh7PxaLO_" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/906" alt=""></div><p>Masala Making</p></a>
+        <a href="https://youtu.be/5RZyv64DARY?si=6sp7ozeqiz1_HrKD" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/907" alt=""></div><p>Jewellery Making</p></a>
+        <a href="https://youtu.be/_o9cpvQPqBY?si=ijEar1kR38kfABnM" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/908" alt=""></div><p>Beautician Course</p></a>
+        <a href="https://youtu.be/bNaQUCNJlAE?si=qn6OZmuajsTX57Tp" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/909" alt=""></div><p>Nail Art</p></a>
+        <a href="https://youtube.com/playlist?list=PLZyP7ribW5bVTdfo2Rjk3KzMwJAUKnpAL&si=N-Vjwf9HBfbEw7uR" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/910" alt=""></div><p>Aari work</p></a>
+        <a href="https://youtu.be/mnslVJpnAr0?si=Nv-jDPUrC2F2qtBn" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/911" alt=""></div><p>Face Cream Making</p></a>
+        <a href="https://youtu.be/8-5yLt1gqIo?si=QHJpnWr-hIOhaNKi" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/912" alt=""></div><p>Cake Making</p></a>
+        <a href="https://youtu.be/qi97tfyslsM?si=v2Zl1cRVdRCgLlcf" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/913" alt=""></div><p>Candle Making</p></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="heading">Mock Test</div>
+      <div class="grid">
+        <a href="https://youtu.be/WAmSUf0KOak?si=j72HoTz9-ysykeCK" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/1001" alt=""></div><p>School</p></a>
+        <a href="https://youtu.be/tWlcU6qF8XI?si=Cnux6KBiM2N82BQy" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/1002" alt=""></div><p>TNPSC</p></a>
+        <a href="https://youtu.be/rdUhLIH4Rg4?si=oOYasayqP1oFsPAK" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/1003" alt=""></div><p>College</p></a>
+        <a href="https://www.youtube.com/live/heO76eb8IFo?si=0NeZgV7beaO38sN4" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/1004" alt=""></div><p>NEET</p></a>
+        <a href="https://www.youtube.com/live/jlBzv2GlzVg?si=5E2BYSwA0RlRWff1" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/1005" alt=""></div><p>Bank</p></a>
+        <a href="https://youtube.com/playlist?list=PL0KagIRzu7o7VsQ3Hwjv6OlFbH3_3W6Xr&si=izQNmlHaWxKaXOdQ" target="_blank" class="item"><div class="circle"><img src="https://picsum.photos/1006" alt=""></div><p>Police</p></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom">
+    <a href="test.html" class="btn active">Test</a>
+    <a href="basics.html" class="btn">Basics</a>
+    <a href="advanced.html" class="btn">Advanced</a>
+  </div>
+
+  <script>
+    const username = sessionStorage.getItem("username") || "User";
+    document.getElementById("name").innerText = username;
+    document.getElementById("profileLetter").innerText = username.charAt(0).toUpperCase();
+  </script>
+
+</body>
+</html>

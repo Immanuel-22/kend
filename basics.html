@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basics</title>
+
+  <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+      background:#eef5f9;
+    }
+
+    .container{
+      max-width:420px;
+      margin:auto;
+      background:white;
+      min-height:100vh;
+      padding-bottom:110px;
+      overflow:hidden;
+    }
+
+    .top{
+      background:linear-gradient(135deg,#2db7e7,#6dd5ed);
+      padding:18px;
+      color:white;
+      border-radius:0 0 30px 30px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .back{
+      width:38px;
+      height:38px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      text-decoration:none;
+      color:white;
+      flex-shrink:0;
+    }
+
+    .profile{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+      font-size:22px;
+      color:#2db7e7;
+      flex-shrink:0;
+      box-shadow:0 5px 12px rgba(0,0,0,0.12);
+    }
+
+    .username p{
+      font-size:13px;
+      opacity:0.95;
+    }
+
+    .username h2{
+      margin:0;
+      font-size:20px;
+      line-height:1.1;
+      word-break:break-word;
+    }
+
+    .heading{
+      background:linear-gradient(90deg,#0c8ccf,#1fa2ff);
+      color:white;
+      padding:12px;
+      text-align:center;
+      font-weight:bold;
+      margin:20px 12px 12px;
+      border-radius:8px;
+      clip-path:polygon(0 0,88% 0,100% 100%,0 100%);
+      font-size:16px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px 10px;
+      padding:10px 12px;
+    }
+
+    .item{
+      text-align:center;
+      text-decoration:none;
+      color:black;
+      transition:0.2s;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:122px;
+    }
+
+    .circle{
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:auto;
+      box-shadow:0 8px 18px rgba(0,0,0,0.15);
+      border:3px solid #00c6ff;
+      background:#fff;
+    }
+
+    .circle img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .item p{
+      font-size:12px;
+      margin-top:7px;
+      line-height:1.3;
+      min-height:30px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      text-align:center;
+      padding:0 2px;
+    }
+
+    .item:hover{
+      transform:translateY(-4px);
+    }
+
+    .item:active{
+      transform:scale(0.95);
+    }
+
+    .bottom{
+      position:fixed;
+      bottom:10px;
+      left:50%;
+      transform:translateX(-50%);
+      background:white;
+      padding:10px;
+      border-radius:25px;
+      width:min(92%,420px);
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+      z-index:1000;
+    }
+
+    .btn{
+      flex:1;
+      padding:12px;
+      border-radius:18px;
+      background:#ddd;
+      text-decoration:none;
+      color:black;
+      font-weight:bold;
+      font-size:14px;
+      text-align:center;
+    }
+
+    .active{
+      background:#f4b400;
+      color:white;
+    }
+
+    @media(max-width:380px){
+      .circle{
+        width:72px;
+        height:72px;
+      }
+
+      .item{
+        min-height:114px;
+      }
+
+      .item p{
+        font-size:11px;
+      }
+
+      .username h2{
+        font-size:18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top">
+    <a href="index.html" class="back">‹</a>
+
+    <div class="profile" id="profileLetter">U</div>
+
+    <div class="username">
+      <p>Hello</p>
+      <h2 id="name">User</h2>
+    </div>
+  </div>
+
+  <div class="heading">Kids World</div>
+
+  <div class="grid">
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/201" alt=""></div>
+      <p>Drawing</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/202" alt=""></div>
+      <p>Dance</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/203" alt=""></div>
+      <p>Spell Bee</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/204" alt=""></div>
+      <p>Story</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/205" alt=""></div>
+      <p>Chess</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/206" alt=""></div>
+      <p>Abacus</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/207" alt=""></div>
+      <p>Art &amp; Craft</p>
+    </a>
+
+    <a href="#" class="item">
+      <div class="circle"><img src="https://picsum.photos/208" alt=""></div>
+      <p>Hand Writing</p>
+    </a>
+  </div>
+
+</div>
+
+<div class="bottom">
+  <a href="test.html" class="btn">Test</a>
+  <a href="basics.html" class="btn active">Basics</a>
+  <a href="advanced.html" class="btn">Advanced</a>
+</div>
+
+<script>
+  let username = sessionStorage.getItem("username") || "User";
+  document.getElementById("name").innerText = username;
+  document.getElementById("profileLetter").innerText = username.charAt(0).toUpperCase();
+</script>
+
+</body>
+</html>

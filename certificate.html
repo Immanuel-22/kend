@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Name Change</title>
+
+  <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(180deg,#edf6fb 0%, #e8f2f8 100%);
+      color:#203547;
+    }
+
+    .page{
+      max-width:430px;
+      margin:auto;
+      min-height:100vh;
+      background:#ffffff;
+      box-shadow:0 0 0 1px rgba(0,0,0,0.03);
+      overflow:hidden;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:18px 18px 14px;
+      background:#ffffff;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .back{
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      background:#eef5fb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      font-weight:700;
+      color:#22384d;
+      box-shadow:0 4px 10px rgba(0,0,0,0.06);
+      text-decoration:none;
+    }
+
+    .title{
+      font-size:22px;
+      font-weight:700;
+      color:#1c2f42;
+    }
+
+    .hero-wrap{
+      padding:0 18px 18px;
+    }
+
+    .hero{
+      border-radius:28px;
+      background:linear-gradient(180deg,#ffffff 0%, #ffffff 24%, #bfefff 24%, #dff8ff 100%);
+      box-shadow:0 14px 26px rgba(20,85,140,0.10);
+      padding:18px;
+      animation:fadeUp .6s ease;
+    }
+
+    .user-row{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding-top:18px;
+    }
+
+    .avatar{
+      width:88px;
+      height:88px;
+      min-width:88px;
+      border-radius:50%;
+      background:#ffffff;
+      border:4px solid white;
+      box-shadow:0 10px 22px rgba(0,0,0,0.14);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .avatar-letter{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+      font-weight:700;
+      color:#ffffff;
+      background:linear-gradient(135deg,#ff7e5f,#feb47b);
+    }
+
+    .user-info small{
+      display:block;
+      font-size:13px;
+      color:#678295;
+      margin-bottom:6px;
+    }
+
+    .user-info h2{
+      font-size:21px;
+      font-weight:700;
+      color:#183245;
+      line-height:1.2;
+      word-break:break-word;
+    }
+
+    .card{
+      margin:0 18px 22px;
+      background:#ffffff;
+      border-radius:24px;
+      padding:20px 18px;
+      box-shadow:0 12px 24px rgba(20,85,140,0.08);
+      animation:fadeUp .7s ease;
+    }
+
+    .label{
+      font-size:14px;
+      font-weight:700;
+      color:#335066;
+      margin-bottom:8px;
+      display:block;
+    }
+
+    .read-box{
+      width:100%;
+      padding:14px 15px;
+      border:none;
+      border-radius:16px;
+      background:#f2f8fc;
+      color:#244055;
+      font-size:15px;
+      margin-bottom:16px;
+    }
+
+    .input{
+      width:100%;
+      padding:15px 16px;
+      border:1px solid #d7e5ef;
+      border-radius:16px;
+      outline:none;
+      font-size:15px;
+      color:#1f3447;
+      transition:border-color .25s ease, box-shadow .25s ease, transform .2s ease;
+      margin-bottom:18px;
+    }
+
+    .input:focus{
+      border-color:#1aa7dd;
+      box-shadow:0 0 0 5px rgba(26,167,221,0.12);
+      transform:translateY(-1px);
+    }
+
+    .btn{
+      width:100%;
+      border:none;
+      padding:15px;
+      border-radius:18px;
+      background:linear-gradient(90deg,#159ad6,#126dcb);
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 14px 24px rgba(17,74,138,0.18);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 28px rgba(17,74,138,0.22);
+    }
+
+    .status{
+      margin-top:16px;
+      font-size:14px;
+      text-align:center;
+      min-height:20px;
+      font-weight:600;
+    }
+
+    .success{ color:#1b8d4d; }
+    .error{ color:#c93b3b; }
+
+    .saved-box{
+      margin-top:16px;
+      padding:14px 15px;
+      border-radius:16px;
+      background:#f7fbff;
+      border:1px dashed #c6e8f7;
+      color:#315065;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(14px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media (max-width:380px){
+      .avatar{
+        width:80px;
+        height:80px;
+        min-width:80px;
+      }
+      .avatar-letter{
+        font-size:28px;
+      }
+      .user-info h2{
+        font-size:19px;
+      }
+      .title{
+        font-size:20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="top">
+      <a href="profile.html" class="back">‹</a>
+      <div class="title">Certificate Name Change</div>
+    </div>
+
+    <div class="hero-wrap">
+      <div class="hero">
+        <div class="user-row">
+          <div class="avatar">
+            <div class="avatar-letter" id="profileLetter">U</div>
+          </div>
+
+          <div class="user-info">
+            <small>Logged in as</small>
+            <h2 id="profileName">User</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="label">Username</label>
+      <div class="read-box" id="usernameBox">Loading...</div>
+
+      <label class="label" for="certificateName">Certificate Name</label>
+      <input
+        type="text"
+        id="certificateName"
+        class="input"
+        placeholder="Enter certificate name"
+      />
+
+      <button class="btn" onclick="updateCertificateName()">Save / Update</button>
+
+      <div class="status" id="statusMsg"></div>
+
+      <div class="saved-box" id="savedBox">
+        Current saved certificate name:
+        <strong id="savedCertificateName">Not set</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxsYLw0Uvm8XJck2CeHCAVcO3QD6Mbdazev1YeXjZwvPgIB-KSmR1IKjM55mIXi_ik/exec";
+    const username = sessionStorage.getItem("username") || "User";
+
+    document.getElementById("profileName").innerText = username;
+    document.getElementById("profileLetter").innerText = username.charAt(0).toUpperCase();
+    document.getElementById("usernameBox").innerText = username;
+
+    function jsonpRequest(url, callbackName, callback) {
+      window[callbackName] = function(data) {
+        callback(data);
+        delete window[callbackName];
+        script.remove();
+      };
+
+      const script = document.createElement("script");
+      script.src = url + (url.includes("?") ? "&" : "?") + "callback=" + callbackName;
+      script.onerror = function() {
+        callback({ status: "ERROR", message: "Network or deployment error" });
+        delete window[callbackName];
+        script.remove();
+      };
+      document.body.appendChild(script);
+    }
+
+    function showStatus(message, type) {
+      const box = document.getElementById("statusMsg");
+      box.className = "status " + type;
+      box.innerText = message;
+    }
+
+    function loadCurrentCertificateName() {
+      const url =
+        SCRIPT_URL +
+        "?action=getCertificateName" +
+        "&username=" + encodeURIComponent(username);
+
+      jsonpRequest(url, "getCertCallback_" + Date.now(), function(res) {
+        if (res.status === "FOUND") {
+          const certName = res.certificateName && res.certificateName.trim()
+            ? res.certificateName
+            : "Not set";
+
+          document.getElementById("savedCertificateName").innerText = certName;
+
+          if (res.certificateName && res.certificateName.trim()) {
+            document.getElementById("certificateName").value = res.certificateName;
+          }
+        } else {
+          document.getElementById("savedCertificateName").innerText = "Not set";
+        }
+      });
+    }
+
+    function updateCertificateName() {
+      const certificateName = document.getElementById("certificateName").value.trim();
+
+      if (!certificateName) {
+        showStatus("Please enter certificate name.", "error");
+        return;
+      }
+
+      const url =
+        SCRIPT_URL +
+        "?action=updateCertificateName" +
+        "&username=" + encodeURIComponent(username) +
+        "&certificateName=" + encodeURIComponent(certificateName);
+
+      jsonpRequest(url, "updateCertCallback_" + Date.now(), function(res) {
+        if (res.status === "UPDATED") {
+          document.getElementById("savedCertificateName").innerText = res.certificateName;
+          showStatus("Certificate name updated successfully.", "success");
+        } else if (res.status === "NOT_FOUND") {
+          showStatus("User not found in sheet.", "error");
+        } else {
+          showStatus(res.message || "Update failed.", "error");
+        }
+      });
+    }
+
+    loadCurrentCertificateName();
+  </script>
+
+</body>
+</html>
